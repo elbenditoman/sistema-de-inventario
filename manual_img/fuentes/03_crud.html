@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1300px; height: 820px; background: #eef2f6; color: #1f2937;
+    font-family: 'Segoe UI', Arial, sans-serif; padding: 26px 30px;
+  }
+  .title { font-size: 27px; font-weight: 700; color: #0b4f8a; }
+  .sub { font-size: 15px; color: #5b6b7c; margin-top: 4px; }
+  .note { font-size: 13px; color: #6b7a8c; margin-top: 6px; font-style: italic; }
+  .row { display: flex; gap: 22px; }
+  .col { flex: 1; }
+  .card {
+    background: #fff; border: 1px solid #d7dee6; border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(15, 40, 70, .07); padding: 18px;
+  }
+  .card h2 { font-size: 17px; color: #0b4f8a; margin-bottom: 10px; }
+  .card h3 { font-size: 14px; color: #374151; margin: 10px 0 6px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .win { background: #fff; border: 1px solid #b9c4d0; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px rgba(15,40,70,.16); }
+  .winbar { background: #dfe6ee; border-bottom: 1px solid #c3cdd8; padding: 8px 12px; font-size: 13px; color: #334155; font-weight: 600; display: flex; justify-content: space-between; }
+  .winbar .dots { color: #64748b; letter-spacing: 3px; }
+  .toolbar { background: #e9ecef; padding: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #d3dae2; }
+  .btn { border: 0; border-radius: 5px; color: #fff; font-size: 12px; font-weight: 600; padding: 7px 11px; }
+  .blue { background: #007bff; } .green { background: #28a745; } .teal { background: #17a2b8; }
+  .yellow { background: #ffc107; color: #111; } .red { background: #dc3545; }
+  .purple { background: #6f42c1; } .gray { background: #6c757d; } .mint { background: #20c997; }
+  .label { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 3px; }
+  .input { background: #fff; border: 1px solid #c8d2dd; border-radius: 4px; padding: 8px 10px; font-size: 13px; color: #334155; }
+  .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .table th { background: #f1f5f9; color: #334155; text-align: left; padding: 8px 9px; border-bottom: 1px solid #d7dee6; border-right: 1px solid #e2e8f0; }
+  .table td { padding: 7px 9px; border-bottom: 1px solid #edf1f5; border-right: 1px solid #edf1f5; color: #475569; }
+  .sb-v { width: 16px; background: #e5e9ee; border-left: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 12px; }
+  .sb-h { height: 16px; background: #e5e9ee; border-top: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 12px; }
+  .step { background: #fff; border: 2px solid #bfd3e6; border-radius: 10px; padding: 14px; flex: 1; }
+  .step .n { width: 26px; height: 26px; border-radius: 50%; background: #0b4f8a; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .step b { font-size: 14px; color: #0f3d63; }
+  .step p { font-size: 12.5px; color: #5b6b7c; margin-top: 5px; line-height: 1.35; }
+  .arrow { display: flex; align-items: center; font-size: 26px; color: #0b73c9; font-weight: 700; }
+  .chip { display: inline-block; background: #eef6ff; color: #0b4f8a; border: 1px solid #bfd9f2; border-radius: 20px; padding: 5px 11px; font-size: 12px; font-weight: 600; margin: 3px 4px 3px 0; }
+  .call { display: flex; gap: 10px; margin-bottom: 11px; }
+  .call .num { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #0b73c9; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .call p { font-size: 13px; color: #334155; line-height: 1.35; }
+  .kbd { display: inline-block; background: #fff; border: 1px solid #94a3b8; border-bottom-width: 3px; border-radius: 5px; padding: 2px 7px; font-size: 12px; font-weight: 700; color: #1e293b; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+  .swatch { width: 100%; height: 34px; border-radius: 6px; border: 1px solid #cbd5e1; margin-bottom: 6px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  ul { margin: 6px 0 0 18px; } li { font-size: 13px; color: #334155; margin-bottom: 5px; line-height: 1.35; }
+</style>
+</head><body>
+<div class="title">3. Operaciones sobre los registros (CRUD)</div><div class="sub">Cómo agregar, modificar, duplicar, consultar y eliminar.</div><div class="note">Esquema ilustrativo del sistema (no es una captura de pantalla).</div><div style="height:18px"></div>
+<div style="display:flex;gap:14px;align-items:stretch;margin-bottom:16px">
+  <div class="step"><div class="n">1</div><b>Seleccionar</b><p>Haz clic en la fila correcta de la tabla. El formulario se llena con sus datos.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">2</div><b>Elegir acción</b><p>Agregar, Modificar, Duplicar, Eliminar o doble clic para la ficha.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">3</div><b>Validaciones</b><p>El sistema bloquea campos vacíos, tipos inválidos y registros idénticos.</p></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">4</div><b>Guardar</b><p>Se escribe en la base de datos y se registra la acción en auditoría.</p></div>
+</div>
+<div class="row">
+  <div class="card col">
+    <h2>Acciones disponibles</h2>
+    <p><span class="chip">➕ Agregar Nuevo</span><span class="chip">✏️ Modificar</span><span class="chip">📋 Duplicar</span><span class="chip">🗑️ Eliminar</span><span class="chip">👁️ Ficha (doble clic)</span></p>
+    <h3>Duplicar</h3>
+    <p class="muted">Copia los datos al formulario. Cambia al menos un dato distintivo (serial, lote, modelo) antes de guardar.</p>
+    <h3>Ficha detallada</h3>
+    <p class="muted">Doble clic sobre una fila para ver todos los campos del registro en una ventana con desplazamiento.</p>
+  </div>
+  <div class="card col">
+    <h2>Reglas de validación</h2>
+    <ul>
+      <li><b>Campos en blanco:</b> se resaltan en rojo y el cursor va al primero que falta.</li>
+      <li><b>Campos numéricos:</b> se valida formato, rango y si el campo admite negativos.</li>
+      <li><b>Duplicados:</b> no se guarda una fila idéntica a otra; en modelos solo se comparan los activos.</li>
+      <li><b>Eliminación:</b> exige confirmación y un motivo obligatorio.</li>
+      <li><b>Modelos:</b> la eliminación es lógica (se archiva como Dañado).</li>
+      <li><b>Otras tablas:</b> la eliminación es definitiva.</li>
+    </ul>
+  </div>
+</div>
+</body></html>

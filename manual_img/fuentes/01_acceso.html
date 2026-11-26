@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1300px; height: 820px; background: #eef2f6; color: #1f2937;
+    font-family: 'Segoe UI', Arial, sans-serif; padding: 26px 30px;
+  }
+  .title { font-size: 27px; font-weight: 700; color: #0b4f8a; }
+  .sub { font-size: 15px; color: #5b6b7c; margin-top: 4px; }
+  .note { font-size: 13px; color: #6b7a8c; margin-top: 6px; font-style: italic; }
+  .row { display: flex; gap: 22px; }
+  .col { flex: 1; }
+  .card {
+    background: #fff; border: 1px solid #d7dee6; border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(15, 40, 70, .07); padding: 18px;
+  }
+  .card h2 { font-size: 17px; color: #0b4f8a; margin-bottom: 10px; }
+  .card h3 { font-size: 14px; color: #374151; margin: 10px 0 6px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .win { background: #fff; border: 1px solid #b9c4d0; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px rgba(15,40,70,.16); }
+  .winbar { background: #dfe6ee; border-bottom: 1px solid #c3cdd8; padding: 8px 12px; font-size: 13px; color: #334155; font-weight: 600; display: flex; justify-content: space-between; }
+  .winbar .dots { color: #64748b; letter-spacing: 3px; }
+  .toolbar { background: #e9ecef; padding: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #d3dae2; }
+  .btn { border: 0; border-radius: 5px; color: #fff; font-size: 12px; font-weight: 600; padding: 7px 11px; }
+  .blue { background: #007bff; } .green { background: #28a745; } .teal { background: #17a2b8; }
+  .yellow { background: #ffc107; color: #111; } .red { background: #dc3545; }
+  .purple { background: #6f42c1; } .gray { background: #6c757d; } .mint { background: #20c997; }
+  .label { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 3px; }
+  .input { background: #fff; border: 1px solid #c8d2dd; border-radius: 4px; padding: 8px 10px; font-size: 13px; color: #334155; }
+  .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .table th { background: #f1f5f9; color: #334155; text-align: left; padding: 8px 9px; border-bottom: 1px solid #d7dee6; border-right: 1px solid #e2e8f0; }
+  .table td { padding: 7px 9px; border-bottom: 1px solid #edf1f5; border-right: 1px solid #edf1f5; color: #475569; }
+  .sb-v { width: 16px; background: #e5e9ee; border-left: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 12px; }
+  .sb-h { height: 16px; background: #e5e9ee; border-top: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 12px; }
+  .step { background: #fff; border: 2px solid #bfd3e6; border-radius: 10px; padding: 14px; flex: 1; }
+  .step .n { width: 26px; height: 26px; border-radius: 50%; background: #0b4f8a; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .step b { font-size: 14px; color: #0f3d63; }
+  .step p { font-size: 12.5px; color: #5b6b7c; margin-top: 5px; line-height: 1.35; }
+  .arrow { display: flex; align-items: center; font-size: 26px; color: #0b73c9; font-weight: 700; }
+  .chip { display: inline-block; background: #eef6ff; color: #0b4f8a; border: 1px solid #bfd9f2; border-radius: 20px; padding: 5px 11px; font-size: 12px; font-weight: 600; margin: 3px 4px 3px 0; }
+  .call { display: flex; gap: 10px; margin-bottom: 11px; }
+  .call .num { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #0b73c9; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .call p { font-size: 13px; color: #334155; line-height: 1.35; }
+  .kbd { display: inline-block; background: #fff; border: 1px solid #94a3b8; border-bottom-width: 3px; border-radius: 5px; padding: 2px 7px; font-size: 12px; font-weight: 700; color: #1e293b; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+  .swatch { width: 100%; height: 34px; border-radius: 6px; border: 1px solid #cbd5e1; margin-bottom: 6px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  ul { margin: 6px 0 0 18px; } li { font-size: 13px; color: #334155; margin-bottom: 5px; line-height: 1.35; }
+</style>
+</head><body>
+<div class="title">1. Acceso al sistema</div><div class="sub">Inicio de sesión, registro de usuarios y recuperación de contraseña.</div><div class="note">Esquema ilustrativo del sistema (no es una captura de pantalla).</div><div style="height:18px"></div>
+<div class="row">
+  <div style="flex:0 0 470px">
+    <div class="win">
+      <div class="winbar"><span>Sistema de Inventario - Login</span><span class="dots">— □ ✕</span></div>
+      <div style="padding:22px">
+        <div style="text-align:center;font-size:17px;font-weight:700;color:#333;margin-bottom:16px">INICIO DE SESIÓN</div>
+        <div class="label">Usuario:</div>
+        <div class="input" style="margin-bottom:10px">faroca</div>
+        <div class="label">Contraseña:</div>
+        <div class="input" style="margin-bottom:14px;letter-spacing:4px">••••</div>
+        <div class="btn blue" style="display:block;text-align:center;padding:10px;font-size:14px">Ingresar</div>
+        <div class="btn green" style="display:block;text-align:center;padding:9px;margin-top:8px;font-size:13px">Registrar Nuevo Usuario</div>
+        <div class="btn yellow" style="display:block;text-align:center;padding:8px;margin-top:8px;font-size:12px">¿Olvidó su contraseña?</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;padding:12px 16px">
+      <span class="kbd">Enter</span> <span style="font-size:13px;color:#334155;margin-left:8px">Inicia sesión desde cualquier punto de la ventana.</span>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card" style="height:100%">
+      <h2>¿Qué ocurre al entrar?</h2>
+      <div class="call"><div class="num">1</div><p>El cursor se coloca automáticamente en <b>Usuario</b>; puedes escribir sin hacer clic.</p></div>
+      <div class="call"><div class="num">2</div><p><b>Enter</b> funciona en el campo Usuario, en Contraseña y en los botones.</p></div>
+      <div class="call"><div class="num">3</div><p>Las ventanas de <b>Registrar Nuevo Usuario</b> y <b>Recuperar Contraseña</b> también se envían con <b>Enter</b>.</p></div>
+      <div class="call"><div class="num">4</div><p>El sistema valida el usuario y la contraseña en la base de datos.</p></div>
+      <div class="call"><div class="num">5</div><p>Si es correcto, se registra en auditoría y se abre el <b>Panel Principal</b>.</p></div>
+      <div class="call"><div class="num">6</div><p>Dentro del inventario, <b>Enter ya no inicia sesión</b>; evita acciones accidentales.</p></div>
+      <h3>Clave de administrador</h3>
+      <p class="muted">Necesaria para registrar usuarios y para restablecer contraseñas. Es confidencial.</p>
+    </div>
+  </div>
+</div>
+</body></html>
